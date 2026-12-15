@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Belajar nahwu dan shorof dengan membedah kalimat Arab kata demi kata.">
+<title>Lisan | Belajar Nahwu &amp; Shorof</title>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('lisan.theme');if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="kota.webp" as="image" fetchpriority="high">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M7 10H13M10 7V13"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5L10 17.5L19 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M4.9 4.9L6.3 6.3M17.7 17.7L19.1 19.1M4.9 19.1L6.3 17.7M17.7 6.3L19.1 4.9"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4A6.5 6.5 0 0 0 20 14.5Z"/></symbol>
+<symbol id="library" viewBox="0 0 24 24"><path d="M3 4V20M7 4V20M11 7V20M15 4L21 19"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+</svg>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header><div class="wrap">
+<a class="brand" href="#beranda"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><path class="leaf" d="M2 12Q14 15 20 25V36Q13 29 2 28ZM42 12Q30 15 24 25V36Q31 29 42 28Z"/><path class="spark" d="M22 1Q23 10 32 11Q24 12 22 21Q20 12 12 11Q21 10 22 1M1 31Q13 32 22 40Q31 32 43 31Q31 36 22 44Q13 36 1 31"/></svg>Lisan</a>
+<nav aria-label="Utama"><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#tasrif">Tasrif</a><a href="#latihan">Latihan</a></nav>
+<div class="tools"><button class="theme outline" aria-label="Tema gelap" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#moon"/></svg></button>
+<a class="outline" href="#tersimpan"><svg class="i" aria-hidden="true"><use href="#mark"/></svg>Tersimpan<span class="count-badge"></span></a></div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap"><p>Lisan · Materi ringkas untuk latihan, belum ditashih pengajar. Kemajuan tersimpan di browser ini saja.</p><button class="ref" data-action="books"><svg class="i" aria-hidden="true"><use href="#library"/></svg> Rujukan kitab</button></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<noscript>Aktifkan JavaScript untuk membedah kalimat dan berlatih.</noscript>
+<dialog aria-labelledby="title"><button class="close" aria-label="Tutup">×</button><h2 id="title">Rujukan kitab</h2>
+<p>Materi disusun ulang untuk pemula. Kalimat latihan dibuat khusus untuk Lisan.</p>
+<a href="https://ar.wikisource.org/wiki/الآجرومية_في_قواعد_علم_العربية">Al-Ajurumiyah ↗</a><p>Ibnu Ajurrum. Pembagian kata, i‘rab, fa‘il, serta maf‘ul bih.</p>
+<a href="https://ar.wikisource.org/wiki/ألفية_ابن_مالك">Alfiyah Ibnu Malik ↗</a><p>Bagian awal tentang kalam dan unsur penyusunnya.</p>
+<a href="https://upload.wikimedia.org/wikisource/ar/6/6c/شرح_ابن_عقيل_على_الألفية.pdf">Syarah Ibnu ‘Aqil (PDF) ↗</a><p>Penjelasan Alfiyah untuk mendalami analisis nahwu, termasuk isytighal dan tanazu‘.</p>
+<a href="https://najafdesertlibrary.com/book/شذا-العرف-في-فن-الصرف/v/1">Syadza al-‘Arf fi Fann ash-Sharf ↗</a><p>Ahmad al-Hamalawi. Timbangan kata, jenis fi‘il, dan bentuk turunan.</p></dialog>
+<script src="data.js"></script><script src="nahwu.js"></script><script src="shorof.js"></script>
+<script src="study.js"></script><script src="audio/clips.js"></script><script src="explore.js"></script><script src="app.js"></script>
+</html>
