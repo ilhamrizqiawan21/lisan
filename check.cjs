@@ -28,7 +28,7 @@ for(const [,source,key,reason] of intro){
   const words=Array.isArray(source)?source:examples[source].slice(1)
   assert(words[key] && reason)
 }
-for(const asset of ['icon.svg','city.svg','fonts/dm.ttf','fonts/f.ttf','fonts/arab.ttf'])assert(fs.statSync(asset).size>100)
+for(const asset of ['icon.svg','city.svg','siang.webp','malam.webp','fonts/dm.ttf','fonts/f.ttf','fonts/arab.ttf'])assert(fs.statSync(asset).size>100)
 
 for(const title of ['Jenis kata','Fi‘il dan fa‘il','Maf‘ul bih','Mubtada dan khabar','Inna dan saudaranya','Jazm dan lam','I‘rab dan bina’']){
   const lesson=lessons.find(l=>l.title===title)

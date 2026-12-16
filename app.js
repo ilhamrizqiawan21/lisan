@@ -14,14 +14,17 @@ function tone(role){
 function hero(){
   const next=nextLesson()
   return `<section class="hero"><div class="wrap">
-  <div class="welcome"><div class="eyebrow">Bahasa Arab Interaktif</div>
+  <div class="welcome">
+  <div class="inscription" lang="ar" dir="rtl">النَّحْوُ وَالصَّرْفُ</div>
   <h1>Nahwu <em>&amp;</em> Shorof</h1>
-  <p>Temukan pelaku dalam kalimat, ubah bentuk kata, lalu uji pemahamanmu.</p>
-  <div class="actions"><a class="primary" href="#bedah">Bedah kalimat ${icon('arrow')}</a>
-  <a class="outline" href="#materi/${next+1}">${icon('book')} ${completed.size?'Lanjut belajar':'Mulai dari dasar'}</a></div>
-  ${daily()}</div>
-  <div class="city"><img src="kota.webp" fetchpriority="high" width="1536" height="1024" alt="Kota ilmu di atas buku terbuka">
-  ${[['materi','Materi','book'],['tasrif','Lab tasrif','lens'],['latihan','Latihan','check']].map(([route,name,glyph])=>`<a href="#${route}">${icon(glyph)} ${name}</a>`).join('')}</div>
+  <p>Kenali peran setiap kata dalam kalimat Arab dan telusuri perubahan bentuknya.</p>
+  <a class="primary" href="#materi/${next+1}">${completed.size?'Lanjut belajar':'Mulai belajar'} ${icon('arrow')}</a>
+  </div>
+  <div class="landmarks" role="group" aria-label="Jelajahi kota">
+    <button class="pin academy" data-action="track" data-id="0" aria-label="Materi Nahwu dasar"><span>Nahwu ${icon('next')}<small>Isim, fi‘il, dan huruf</small></span></button>
+    <button class="pin bridge" data-action="track" data-id="1" aria-label="Materi Shorof dasar"><span>Shorof ${icon('next')}<small>Perubahan bentuk kata</small></span></button>
+    <a class="pin market" href="#latihan"><span>Latihan ${icon('next')}<small>Pilih tingkat soal</small></span></a>
+  </div>
   </div></section>`
 }
 let index = 0, word = 0, root = 0, form = 0, chapter = 0
@@ -45,18 +48,22 @@ function breakdown(){
   return `<section class="panel" id="bedah" aria-labelledby="bedah-title">
   <div class="bar"><h2 id="bedah-title">${icon('lens')}Bedah kalimat</h2>
   <div class="controls"><button class="prev" data-action="prev" aria-label="Contoh sebelumnya">${icon('next')}</button>
-  <span>Contoh ${index+1} / ${examples.length}</span>
+  <span><span class="example-label">Contoh </span>${index+1} / ${examples.length}</span>
   <button data-action="next" aria-label="Contoh berikutnya">${icon('next')}</button>
   <button class="save" aria-label="Simpan contoh" aria-pressed="${saved}" data-action="save">${icon('mark')}</button></div></div>
   ${temporary?'<small class="notice">Penyimpanan browser tidak tersedia. Simpanan hanya berlaku selama halaman ini terbuka.</small>':''}
   ${challengeBar()}${body}</section>`
 }
+const pathTopics = [
+  ['Jenis kata dan i‘rab', 'Huruf akar dan wazan'],
+  ['Kana, inna, dan naibul fa‘il', 'Enam bab dan fi‘il mazid'],
+  ['Bilangan, isytighal, dan tanazu‘', 'I‘lal, idgham, dan ibdal']
+]
 function pathMap(){
   return `<section class="path" aria-labelledby="path-title"><div class="bar"><h2 id="path-title">${icon('book')}Peta belajar</h2><a class="link" href="#materi">Lihat semua materi ${icon('arrow')}</a></div>
-  <p>Tiga tingkat, dua bidang. Pilih jalur untuk membuka daftar materinya.</p>
-  <ol class="levels">${levels.map((level,l)=>`<li><h3><span class="step">${l+1}</span>${level}</h3>${subjects.map((subject,s)=>{
+  <ol class="levels">${levels.map((level,l)=>`<li><h3>${level}</h3>${subjects.map((subject,s)=>{
     const {ids,done}=tally(level,subject)
-    return `<button class="track" data-action="track" data-id="${l*2+s}"><span><strong>${subject}</strong><small>${done} / ${ids.length} selesai</small></span>${meter(done,ids.length,`Kemajuan ${subject} ${level}`)}</button>`
+    return `<button class="track" data-action="track" data-id="${l*2+s}"><span><strong>${subject}</strong><small class="track-topic">${pathTopics[l][s]}</small><small>${done?`${done} dari ${ids.length} selesai`:`${ids.length} materi`}</small></span>${icon('next')}</button>`
   }).join('')}</li>`).join('')}</ol></section>`
 }
 function conjugate(){
@@ -111,14 +118,10 @@ function verdict(ok,text,why){
 function quiz(){
   const menu=`<div class="chips modes" role="group" aria-label="Jenis latihan">${['Pemanasan',...levels].map((s,i)=>`<button data-action="mode" data-id="${i}" aria-pressed="${group===i}">${s}</button>`).join('')}</div>`
   if(step===questions.length){
-    const pct=Math.round(score/step*100)
-    const [title,message]=pct>=80?['Mantap!','Kamu menjawab sebagian besar soal dengan tepat. Coba lagi untuk memperkuat ingatanmu.']:
-      pct>=50?['Sudah bagus','Tinggal sedikit lagi. Baca ulang materi pada soal yang terlewat, lalu coba lagi.']:
-      ['Tetap semangat','Wajar bila belum banyak yang benar. Baca materinya pelan-pelan, lalu ulangi latihan ini.']
-    const missed=results.filter(ok=>!ok).length
-    return `<h1>Hasil latihan</h1>${menu}<section class="panel result"><div class="ring" style="--p:${pct}"><span><strong>${score}</strong>/${step}</span></div>
-    <div><h2>${title}</h2><p>${message}</p>${track()}
-    <div class="actions">${missed?`<button class="primary" data-action="retry">Ulangi ${missed} soal yang salah</button>`:''}<button class="${missed?'outline':'primary'}" data-action="reset">Ulangi latihan</button>${group<levels.length?`<button class="outline" data-action="mode" data-id="${group+1}">Coba tingkat ${levels[group]} ${icon('arrow')}</button>`:''}<a class="link" href="#materi">Baca materi</a></div></div></section>${review()}`
+    const missed=step-score
+    return `<h1>Hasil latihan</h1>${menu}<section class="panel result">
+    <h2>${score} dari ${step} soal benar</h2>
+    <div class="actions">${missed?`<button class="primary" data-action="retry">Ulangi ${missed} soal yang salah</button>`:''}<button class="${missed?'outline':'primary'}" data-action="reset">Ulangi latihan</button>${group<levels.length?`<button class="outline" data-action="mode" data-id="${group+1}">Coba tingkat ${levels[group]} ${icon('arrow')}</button>`:''}<a class="link" href="#materi">Baca materi</a></div></section>${review()}`
   }
   const done=answer!==-1
   if(group){
@@ -165,7 +168,7 @@ function render(){
     else a.removeAttribute('aria-current')
   })
   document.querySelector('.count-badge').textContent=bookmarks.length||''
-  main.innerHTML=active?`<div class="wrap sub">${sub()}</div>`:hero()+'<div class="wrap home">'+breakdown()+pathMap()+'</div>'
+  main.innerHTML=active?`<div class="wrap sub">${sub()}</div>`:hero()+`<div class="wrap home">${breakdown()}${daily()}${pathMap()}</div>`
   if(document.getElementById('search'))document.getElementById('search').value=search
 }
 function enter(el){

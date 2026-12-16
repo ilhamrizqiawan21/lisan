@@ -30,3 +30,9 @@
 - Untuk multimedia, putar hasil pada ukuran sasaran. Periksa gerak, batas klip, sinkronisasi, jeda, dan putar ulang. Hormati preferensi pengurangan gerak dan hentikan pemrosesan yang tidak diperlukan. Bedakan uji teknis dari penilaian visual, pendengaran, atau telaah ahli.
 - Tinjau perubahan akhir terhadap tujuan dan batas tugas. Laporkan hasil, lokasi, pemeriksaan aktual, asumsi penting, dan risiko tersisa. Sebutkan bagian yang belum diverifikasi beserta alasannya.
 <!-- BAKU:selesai -->
+
+## Arah desain Lisan
+
+- Untuk desain baru dan perombakan UI Lisan, gunakan Antislop mode `after` sebagai pengganti mode global `during`. Eksplorasi beberapa konsep, buat prototipe interaksi utama, lalu audit dengan antislop dan antislop-ui. Perbaiki temuan dan jalankan Delivery Gate sebelum menyerahkan hasil. Untuk pemeliharaan rutin, gunakan `during`.
+- Rancang pengalaman belajar bahasa Arab yang hidup dan mengundang eksplorasi. Pada beranda dan peta belajar, gunakan ENERGY 3 / RHYTHM 3 / MOTION 3 sebagai arah awal. Pertimbangkan diorama 3D yang bisa dijelajahi. Pada layar baca dan latihan, arahkan gerak untuk memperjelas hubungan kata, perubahan harakat, atau umpan balik.
+- Saat merombak desain, boleh mengganti token, tipografi, palet, tata letak dan navigasi. Pertahankan akurasi materi, keterbacaan huruf Arab dan harakat, akses ke fitur, serta progres pengguna. Sediakan jalur belajar yang tetap berfungsi tanpa gerakan atau dukungan 3D.

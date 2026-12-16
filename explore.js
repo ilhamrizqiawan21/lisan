@@ -89,7 +89,7 @@ function startActivity(mode){
   word=0
 }
 function challengeBar(){
-  return `<div class="chips experiments">${['Jelajahi','Tebak peran','Susun kalimat','Ubah harakat'].map((s,i)=>`<button data-action="experiment" data-id="${i}" aria-pressed="${activity===i}">${s}</button>`).join('')}</div>`
+  return `<div class="chips experiments">${['Peran tiap kata','Tebak peran','Susun kalimat','Ubah harakat'].map((s,i)=>`<button data-action="experiment" data-id="${i}" aria-pressed="${activity===i}">${s}</button>`).join('')}</div>`
 }
 function challenge(words){
   if(activity===3){
@@ -147,7 +147,7 @@ function workshop(w,letters,meaning){
 
 function review(){
   if(!results.includes(false))return ''
-  return `<section class="review"><h2>Pelajari lagi</h2>${questions.map(([q,source,key,why,lesson],i)=>{
+  return `<section class="review"><h2>Pembahasan soal yang salah</h2>${questions.map(([q,source,key,why,lesson],i)=>{
     if(results[i])return ''
     const opts=Array.isArray(source)?source:examples[source].slice(1).map(([w])=>w)
     const example=lesson?.example || (!Array.isArray(source)?opts.join(' '):'')
