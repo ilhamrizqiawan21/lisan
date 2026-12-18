@@ -29,7 +29,7 @@ function lessonHint(){
   return studyText(lessons[chapter].notes)+' Coba lagi.'
 }
 function listen(text){
-  return `<span class="speech"><button class="listen" data-action="listen" data-say="${text}" aria-label="Dengarkan ${text}">${icon('sound')} Dengar</button><button class="speed" data-action="speed" aria-label="Pelafalan lambat" aria-pressed="${voiceSlow}">${voiceSlow?'0,7×':'1×'}</button></span>`
+  return `<span class="speech"><button class="listen" data-action="listen" data-say="${text}" aria-label="Dengarkan ${drill==='dengar'?'soal':text}">${icon('sound')} Dengar</button><button class="speed" data-action="speed" aria-label="Pelafalan lambat" aria-pressed="${voiceSlow}">${voiceSlow?'0,7×':'1×'}</button></span>`
 }
 let speaking, voiceSlow=false
 function stopVoice(){
@@ -38,7 +38,7 @@ function stopVoice(){
   speaking=null
   audio.pause()
   button.innerHTML=icon('sound')+' Dengar'
-  button.setAttribute('aria-label','Dengarkan '+button.dataset.say)
+  button.setAttribute('aria-label','Dengarkan '+(drill==='dengar'?'soal':button.dataset.say))
 }
 function toggleSpeed(){
   voiceSlow=!voiceSlow
@@ -138,7 +138,7 @@ function workshop(w,letters,meaning){
     ${hidden?`<p>Pilih bentuk yang berarti “${meaning}”.</p>
     <div class="chips cases">${choices.map(i=>`<button data-action="predict" data-id="${i}" class="${predictionId===i?'wrong':''}">${arab(roots[root][i+1][0])}</button>`).join('')}</div>
     ${predictionId>=0?`<p>Itu berarti “${roots[root][predictionId+1][1]}”. Coba lagi.</p>`:''}`:
-    `<div class="joined">${arab(w)} ${listen(w)}</div><strong class="gloss">${prediction?'Benar! ':''}${meaning}</strong>
+    `<div class="formed"><div class="joined">${arab(w)}</div><strong class="gloss">${prediction?'Benar! ':''}${meaning}</strong>${listen(w)}</div>
     <p>${forms[form][2]}</p><small>Hijau untuk huruf akar, emas untuk tambahan.</small>`}
     <div class="cases actions"><button class="outline" data-action="testform">${hidden?'Lihat bentuk':'Tebak bentuk lain'}</button>
     ${hidden?'':`<button class="link" data-action="replay">Putar ulang</button><button class="link" data-action="slow" aria-label="Animasi lambat" aria-pressed="${slow}">${slow?'0,5×':'1×'}</button>`}</div>

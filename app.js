@@ -11,22 +11,6 @@ function tone(role){
   if(['object','pred','news','prep','neg','inna'].includes(role)) return 2
   return 0
 }
-function hero(){
-  const next=nextLesson()
-  return `<section class="hero"><div class="wrap">
-  <div class="welcome">
-  <div class="inscription" lang="ar" dir="rtl">النَّحْوُ وَالصَّرْفُ</div>
-  <h1>Nahwu <em>&amp;</em> Shorof</h1>
-  <p>Kenali peran setiap kata dalam kalimat Arab dan telusuri perubahan bentuknya.</p>
-  <a class="primary" href="#materi/${next+1}">${completed.size?'Lanjut belajar':'Mulai belajar'} ${icon('arrow')}</a>
-  </div>
-  <div class="landmarks" role="group" aria-label="Jelajahi kota">
-    <button class="pin academy" data-action="track" data-id="0" aria-label="Materi Nahwu dasar"><span>Nahwu ${icon('next')}<small>Isim, fi‘il, dan huruf</small></span></button>
-    <button class="pin bridge" data-action="track" data-id="1" aria-label="Materi Shorof dasar"><span>Shorof ${icon('next')}<small>Perubahan bentuk kata</small></span></button>
-    <a class="pin market" href="#latihan"><span>Latihan ${icon('next')}<small>Pilih tingkat soal</small></span></a>
-  </div>
-  </div></section>`
-}
 let index = 0, word = 0, root = 0, form = 0, chapter = 0
 let bookmarks = []
 try {
@@ -69,11 +53,12 @@ function pathMap(){
 function conjugate(){
   const [letters,...rows] = roots[root]
   const [w,meaning,pattern] = rows[form]
-  return `<h1>Lab tasrif</h1><p>Pilih akar kata, lalu pilih bentuk untuk melihat wazan dan maknanya.</p>
+  return `<h1>Lab Tasrif</h1><p>Pilih akar kata, lalu pilih bentuk untuk melihat wazan dan maknanya.</p>
   <div class="roots" role="group" aria-label="Akar kata">${roots.map(([r,[,m]],i)=>`<button data-action="root" data-id="${i}" aria-pressed="${root===i}">${arab(r)}<small>${m.replace(/^ia telah /,'')}</small></button>`).join('')}</div>
   <div class="study ${prediction&&predictionId!==form?'testing':''}"><div class="list" role="group" aria-label="Bentuk kata">${rows.map(([v],i)=>`<button data-action="form" data-id="${i}" aria-pressed="${form===i}"><span>${forms[i][0]}</span> ${arab(v)}</button>`).join('')}</div>
   <article class="panel center" aria-live="polite"><small class="tag">${form+1} / ${forms.length}</small><div class="steps"><button class="outline" data-action="form" data-id="${(form+forms.length-1)%forms.length}" aria-label="Bentuk sebelumnya"><span class="flip">${icon('arrow')}</span></button><h2>${forms[form][0]}</h2><button class="outline" data-action="form" data-id="${(form+1)%forms.length}" aria-label="Bentuk berikutnya">${icon('arrow')}</button></div>
   ${workshop(w,letters,meaning)}
+  ${prediction?'':`<input class="form-range" type="range" min="0" max="${forms.length-1}" value="${form}" aria-label="Bentuk tasrif" aria-valuetext="${forms[form][0]}">`}
   <dl class="facts"><div><dt>Wazan</dt><dd>${arab(pattern||forms[form][1])}</dd></div><div><dt>Akar</dt><dd>${arab(letters)}</dd></div></dl>
 </article></div>${personalForms()}`
 }
@@ -87,6 +72,7 @@ const intro = [
  ['Apa bentuk isim fa‘il dari akar ك ت ب?', ['مَكْتُوبٌ','كَتَبَ','كَاتِبٌ'],2,'Pola faa‘il menunjukkan pelaku, yaitu penulis.'],
  ['Apa bentuk perintah untuk membuka?', ['اِفْتَحْ','فَتَحَ','مَفْتُوحٌ'],0,'Iftah adalah perintah untuk satu laki-laki.']
 ]
+let drill=""
 let step=0, answer=-1, score=0, questions=intro, group=0, results=[], picks=[]
 function choosePractice(id){
   group=id
@@ -94,7 +80,7 @@ function choosePractice(id){
   answer=-1
   results=[]
   picks=[]
-  questions=intro
+  questions=drill?drillQuestions(drill):intro
   if(!id)return
   const pool=lessons.filter(l=>l.level===levels[id-1])
   for(let i=pool.length-1;i>0;i--){
@@ -116,12 +102,13 @@ function verdict(ok,text,why){
   return `<p role="status" class="feedback ${ok?'ok':'bad'}">${icon(ok?'check':'cross')}<span><strong>${ok?'Benar.':'Jawaban yang tepat adalah '+text+'.'}</strong> ${why}</span></p>`
 }
 function quiz(){
-  const menu=`<div class="chips modes" role="group" aria-label="Jenis latihan">${['Pemanasan',...levels].map((s,i)=>`<button data-action="mode" data-id="${i}" aria-pressed="${group===i}">${s}</button>`).join('')}</div>`
+  const back='<a class="back" href="#latihan">← Balai Latihan</a>'
+  const menu=drill?back:back+`<div class="chips modes" role="group" aria-label="Jenis latihan">${['Pemanasan',...levels].map((s,i)=>`<button data-action="mode" data-id="${i}" aria-pressed="${group===i}">${s}</button>`).join('')}</div>`
   if(step===questions.length){
     const missed=step-score
-    return `<h1>Hasil latihan</h1>${menu}<section class="panel result">
+    return `<h1>Pembahasan</h1>${menu}<section class="panel result">
     <h2>${score} dari ${step} soal benar</h2>
-    <div class="actions">${missed?`<button class="primary" data-action="retry">Ulangi ${missed} soal yang salah</button>`:''}<button class="${missed?'outline':'primary'}" data-action="reset">Ulangi latihan</button>${group<levels.length?`<button class="outline" data-action="mode" data-id="${group+1}">Coba tingkat ${levels[group]} ${icon('arrow')}</button>`:''}<a class="link" href="#materi">Baca materi</a></div></section>${review()}`
+    <div class="actions">${missed?`<button class="primary" data-action="retry">Ulangi ${missed} soal yang salah</button>`:''}<button class="${missed?'outline':'primary'}" data-action="reset">Ulangi latihan</button>${!drill&&group<levels.length?`<button class="outline" data-action="mode" data-id="${group+1}">Coba tingkat ${levels[group]} ${icon('arrow')}</button>`:''}<a class="link" href="#materi">Baca materi</a></div></section>${review()}`
   }
   const done=answer!==-1
   if(group){
@@ -135,13 +122,14 @@ function quiz(){
   }
   const [question,source,key,why]=questions[step]
   const words=Array.isArray(source)?source:examples[source].slice(1).map(item=>item[0])
-  return `<h1>Latihan</h1>${menu}<section class="panel center practice">${track()}<small>Soal ${step+1} dari ${questions.length}</small><h2>${question}</h2>
+  return `<h1>${drill?drills[drill][0]:"Latihan"}</h1>${menu}<section class="panel center practice ${drill?'drill':''}">${track()}<small>Soal ${step+1} dari ${questions.length}</small><h2>${studyText(question)}</h2>
+  ${drill==="dengar"?`<div class="recording">${listen(words[key])}</div>`:""}
   ${Array.isArray(source)?'':`<p class="prompt">${arab(words.join(' '))}</p>`}
-  <div class="roots" dir="rtl">${words.map((w,i)=>`<button data-action="answer" data-id="${i}" ${done?'disabled':''} class="${done&&i===key?'correct':i===answer?'wrong':''}"><span class="key" aria-hidden="true">${i+1}</span>${arab(w)}</button>`).join('')}</div>
-  ${done?`${verdict(answer===key,arab(words[key]),why)}<button class="primary" data-action="advance">${step===questions.length-1?'Lihat hasil':'Soal berikutnya'} ${icon('arrow')}</button>`:`<p class="hint">Tekan angka 1 sampai ${words.length} untuk menjawab lebih cepat.</p>`}</section>`
+  <div class="roots" dir="${drill==="arti"?"ltr":"rtl"}">${words.map((w,i)=>`<button data-action="answer" data-id="${i}" ${done?'disabled':''} class="${done&&i===key?'correct':i===answer?'wrong':''}"><span class="key" aria-hidden="true">${i+1}</span>${studyText(w)}</button>`).join('')}</div>
+  ${done?`${verdict(answer===key,studyText(words[key]),studyText(why))}<button class="primary" data-action="advance">${step===questions.length-1?'Lihat hasil':'Soal berikutnya'} ${icon('arrow')}</button>`:`<div class="coach">${hudhud}<p>Pilih satu jawaban atau tekan angka 1 sampai ${words.length}.</p></div>`}</section>`
 }
 function savedList(){
-  return `<h1>Tersimpan</h1><p>Contoh kalimat yang kamu tandai di Bedah kalimat. Simpanan hanya ada di browser ini.</p><section class="panel saved">`+(bookmarks.length?bookmarks.map(i=>`<div class="item"><button class="row" data-action="open" data-id="${i}"><span>${arab(examples[i].slice(1).map(w=>w[0]).join(' '))}<small>${examples[i][0]}</small></span>${icon('next')}</button><button class="remove" data-action="unsave" data-id="${i}" aria-label="Hapus contoh ${i+1} dari Tersimpan">${icon('cross')}</button></div>`).join(''):
+  return `<h1>Ruang Koleksi</h1><p>Contoh kalimat yang kamu tandai di Bedah kalimat. Simpanan hanya ada di browser ini.</p><section class="panel saved">`+(bookmarks.length?bookmarks.map(i=>`<div class="item"><button class="row" data-action="open" data-id="${i}"><span>${arab(examples[i].slice(1).map(w=>w[0]).join(' '))}<small>${examples[i][0]}</small></span>${icon('next')}</button><button class="remove" data-action="unsave" data-id="${i}" aria-label="Hapus contoh ${i+1} dari Tersimpan">${icon('cross')}</button></div>`).join(''):
   `<div class="empty"><span class="badge-icon">${icon('mark')}</span><h2>Belum ada contoh tersimpan</h2><p>Tekan ikon penanda di Bedah kalimat untuk menyimpan contoh yang ingin kamu ulang.</p><a class="primary" href="#bedah">${icon('lens')} Buka bedah kalimat</a></div>`)+'</section>'
 }
 function setBookmarks(list){
@@ -161,14 +149,19 @@ function render(){
   const [page,number]=location.hash.slice(1).split('/')
   const reader=page==='materi' && lessons[Number(number)-1]
   if(reader)chapter=Number(number)-1
-  const sub=({materi:reader?lessonView:materials,tasrif:conjugate,latihan:quiz,tersimpan:savedList})[page]
-  const active=typeof sub==='function' && ['materi','tasrif','latihan','tersimpan'].includes(page)
-  document.querySelectorAll('header a[href^="#"]').forEach(a=>{
-    if(a.hash==='#'+(active?page:'beranda')) a.setAttribute('aria-current','page')
+  today()
+  const pages={materi:reader?lessonView:materials,tasrif:conjugate,latihan:number?quiz:hall,tersimpan:savedList,taman:garden,bedah:breakdown}
+  const active=Object.hasOwn(pages,page)
+  const route=active?page:'beranda'
+  document.querySelectorAll('.rail nav a').forEach(a=>{
+    if(a.hash==='#'+route)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   })
-  document.querySelector('.count-badge').textContent=bookmarks.length||''
-  main.innerHTML=active?`<div class="wrap sub">${sub()}</div>`:hero()+`<div class="wrap home">${breakdown()}${daily()}${pathMap()}</div>`
+  document.querySelector('.location').textContent='Kota Ilmu   /   '+(active?document.querySelector('.rail [aria-current]').textContent:'Beranda')
+  document.querySelector('.points span').textContent=points()+' poin'
+  document.querySelector('.journey span').textContent=completed.size+' dari 100 materi'
+  document.querySelector('.journey progress').value=completed.size
+  main.innerHTML=active?`<div class="wrap sub">${pages[page]()}</div>`:hero()
   if(document.getElementById('search'))document.getElementById('search').value=search
 }
 function enter(el){
@@ -185,16 +178,16 @@ function navigate(){
     form=+lab[2]
     prediction=false
   }
-  startActivity(0)
+  const [page,kind]=location.hash.slice(1).split('/')
+  drill=page==='latihan' && Object.hasOwn(drills,kind)?kind:''
+  if(page==='latihan' && kind){
+    choosePractice(/^[0-3]$/.test(kind)?Number(kind):0)
+  }
+  startActivity(location.hash==='#bedah/susun'?2:0)
   render()
   enter(main.firstElementChild)
-  if(location.hash==='#bedah'){
-    const panel=main.querySelector('#bedah')
-    panel.tabIndex=-1
-    panel.focus({preventScroll:true})
-    panel.scrollIntoView()
-  }
-  else window.scrollTo(0,0)
+  main.focus({preventScroll:true})
+  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',navigate)
 main.addEventListener('click',e=>{
@@ -203,6 +196,14 @@ main.addEventListener('click',e=>{
   const action=button.dataset.action, id=Number(button.dataset.id)
   let focus=action
   switch(action){
+    case 'place':
+      place=id
+      main.querySelectorAll('.pin').forEach((pin,i)=>pin.setAttribute('aria-pressed',i===id))
+      main.querySelector('.preview').innerHTML=preview()
+      enter(main.querySelector('.preview'))
+      return
+    case 'scene':sceneWord=id;break
+    case 'view':trail=id===0;break
     case 'books': return dialog.showModal()
     case 'speed': return toggleSpeed()
     case 'listen': return playVoice(button)
@@ -261,7 +262,7 @@ main.addEventListener('click',e=>{
       return
     case 'answer':
       picks.push(id)
-      if(id===questions[step][2])credit('quiz-'+questions[step][0])
+      if(id===questions[step][2])credit('quiz-'+questions[step][0]+(drill==='dengar'?questions[step][1][id]:''))
       answer=id
       results.push(id===questions[step][2])
       if(id===questions[step][2])score++
@@ -272,7 +273,7 @@ main.addEventListener('click',e=>{
       answer=-1
       focus=step<questions.length?'answer':results.includes(false)?'retry':'reset'
       break
-    case 'mode': if(id!==group)choosePractice(id);break
+    case 'mode': location.hash='latihan/'+id;return
     case 'retry':
       questions=questions.filter((_,i)=>!results[i])
       step=score=0
@@ -295,7 +296,7 @@ main.addEventListener('click',e=>{
     if(action==='form' && button.closest('.list'))article.querySelector('[data-action=testform]').focus({preventScroll:true})
     article.scrollIntoView({block:'start'})
   }
-  if(['answer','advance','reset','retry'].includes(action) && location.hash==='#latihan') document.activeElement.scrollIntoView({block:'nearest'})
+  if(['answer','advance','reset','retry'].includes(action) && location.hash.startsWith('#latihan')) document.activeElement.scrollIntoView({block:'nearest'})
   if(action==='advance' && step===questions.length){
     window.scrollTo(0,0)
     document.activeElement.scrollIntoView({block:'nearest'})
@@ -304,6 +305,12 @@ main.addEventListener('click',e=>{
     main.querySelector('.practice').scrollIntoView({block:'nearest'})
     if(id===0)main.querySelector('.reader .primary').focus({preventScroll:true})
   }
+})
+main.addEventListener('change',e=>{
+  if(!e.target.matches('.form-range'))return
+  form=Number(e.target.value)
+  render()
+  main.querySelector('.form-range').focus({preventScroll:true})
 })
 main.addEventListener('keydown',e=>{
   const current=e.target.closest('[data-action=word]')
@@ -315,7 +322,7 @@ main.addEventListener('keydown',e=>{
   main.querySelector(`.words [data-id="${next.dataset.id}"]`).focus()
 })
 document.addEventListener('keydown',e=>{
-  if(location.hash!=='#latihan'||e.ctrlKey||e.metaKey||e.altKey||dialog.open||e.target.closest('input,select,textarea'))return
+  if(!location.hash.startsWith('#latihan')||e.ctrlKey||e.metaKey||e.altKey||dialog.open||e.target.closest('input,select,textarea'))return
   const options=main.querySelectorAll('[data-action="answer"]:enabled')
   const n=Number(e.key)
   if(n>=1&&n<=options.length){e.preventDefault();options[n-1].click()}

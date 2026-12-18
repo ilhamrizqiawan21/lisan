@@ -52,16 +52,18 @@ function chips(action,items,current,label){
 }
 function materials(){
   const next=nextLesson()
-  return `<div class="page-head"><div><h1>Materi belajar</h1>
-  <p>Mulai dari dasar atau pilih topik yang ingin dipelajari. Jawab pertanyaan di akhir materi untuk menandainya selesai.</p></div>
+  return `<div class="page-head"><div><h1>${trail?'Jalur belajar':'Daftar materi'}</h1>
+  <p>Pilih topik mana saja. Jawab soal di akhir materi untuk menandainya selesai.</p></div>
   <div class="resume"><div class="progress"><strong>${completed.size}</strong> / ${lessons.length} selesai</div>${meter(completed.size,lessons.length,'Kemajuan belajar')}
   <a class="primary" href="#materi/${next+1}">${completed.size?'Lanjutkan':'Mulai'}: ${lessons[next].title} ${icon('arrow')}</a></div></div>
   ${studyNotice()}
+  <div class="chips views">${['Jalur','Daftar'].map((label,i)=>`<button data-action="view" data-id="${i}" aria-pressed="${trail===(i===0)}">${label}</button>`).join('')}</div>
+  <details class="filter-panel" ${!trail||search||filterSubject||filterLevel?'open':''}><summary>Cari dan filter materi</summary>
   <div class="filters"><div><span class="label">Bidang</span>${chips('subject',subjects,filterSubject,'Bidang')}</div>
   <div><span class="label">Tingkat</span>${chips('level',levels,filterLevel,'Tingkat')}</div>
-  <label class="search">Cari judul<input type="search" id="search" placeholder="Misalnya, mubtada" autocomplete="off"></label></div>
+  <label class="search">Cari judul<input type="search" id="search" placeholder="Misalnya, mubtada" autocomplete="off"></label></div></details>
   <p class="count" role="status">${countText()}</p>
-  <div id="catalog">${catalog()}</div>`
+  <div id="catalog" class="${trail?'trail':''}">${catalog()}</div>`
 }
 function studyText(t){
   return t.replace(/[؀-ۿ]+(?: [؀-ۿ]+)*/g,arab)
@@ -77,7 +79,7 @@ function lessonView(){
   <div class="bar"><span class="crumbs"><span class="tag">${subject}</span><span class="tag">${level}</span><small>Materi ${chapter+1} dari ${lessons.length}</small></span>${reference}</div>
   ${meter(chapter+1,lessons.length,'Posisi materi')}
   <h1>${title}${done?`<span class="badge">${icon('check')} Selesai</span>`:''}</h1><p class="lead">${studyText(rule)}</p>
-  <figure>${arab(example)}<figcaption>${translation}</figcaption>${listen(example)}</figure>
+  <figure>${chapter===0?lessonScene(example):arab(example)}<figcaption>${translation}</figcaption>${listen(example)}</figure>
   <h2>Bedah contoh</h2><p>${studyText(notes)}</p>
   <small>Rujukan bidang ini · ${source}</small>
   ${subject==='Shorof'?`<a class="extra" href="#tasrif">${icon('lens')} Bandingkan dengan tabel tasrif</a>`:related>=0?`<button class="extra" data-action="open" data-id="${related}">${icon('lens')} Coba bedah per kata</button>`:''}

@@ -20,7 +20,13 @@ Buka http://127.0.0.1:4387/ lalu pilih Materi. Berkas lokal bekerja tanpa intern
 | Menengah | 31–49. Tanda cabang, pengubah i‘rab, pengikut, hal, tamyiz | 50–62. Enam bab, verba lemah, mazid, turunan |
 | Mahir | 63–82. Manshubat, bilangan, amil, isytighal, tanazu‘ | 83–100. I‘lal, ibdal, idgham, turunan mu‘tal, lafif |
 
-Setiap bacaan memiliki contoh, arti, analisis dan satu soal. Menjawab benar pada halaman bacaan menandai materi selesai. Latihan menyediakan 8 soal pemanasan terpisah dan memilih 10 soal dari bank tiap tingkat secara acak. Memilih tingkat lain memulai sesi baru. Di beranda, pilih tiap kata pada 12 kalimat yang telah dianalisis. Tabel tasrif mencakup 3 akar beraturan, 6 bentuk istilahi dan 14 posisi dhamir. Peta belajar di beranda menunjukkan kemajuan per tingkat dan bidang. Tampilan mendukung tema terang dan gelap.
+Setiap bacaan memiliki contoh, arti, analisis dan satu soal. Menjawab benar pada halaman bacaan menandai materi selesai. Latihan menyediakan 8 soal pemanasan terpisah dan memilih 10 soal dari bank tiap tingkat secara acak. Memilih tingkat lain memulai sesi baru. Di Bedah kalimat, pilih tiap kata pada 12 kalimat yang telah dianalisis. Tabel tasrif mencakup 3 akar beraturan, 6 bentuk istilahi dan 14 posisi dhamir. Peta belajar di Taman Ilmu menunjukkan kemajuan per tingkat dan bidang. Tampilan mendukung tema terang dan gelap.
+
+## Kota Ilmu
+
+Di desktop, pilih tujuan dari menu samping. Di ponsel, gunakan bilah bawah atau ketuk jumlah poin untuk membuka Taman Ilmu. Setiap materi yang selesai memberi 10 poin. Bonus 20 poin berlaku pada hari saat tiga tantangan berbeda berhasil diselesaikan.
+
+Materi bisa dijelajahi melalui Jalur atau Daftar. Pada materi pertama, ketuk kata Arab untuk menyorot langkah, tokoh, arah, atau masjid. Balai Latihan menyediakan Susun Kalimat, Tebak Harakat, Pasangkan Kata, Dengar dan Pilih, Bangun Kata, serta Tantangan Harian.
 
 ## Aktivitas interaktif
 
@@ -42,13 +48,14 @@ Contoh disusun untuk latihan, bukan kutipan Al-Qur’an. Rujukan menunjukkan bid
 
 ## Teknis dan keputusan
 
-Aplikasi HTML, CSS dan JavaScript statis tanpa paket runtime, build atau backend. Dipilih agar dapat dipakai lokal dan mudah dipindahkan. Tidak memerlukan lockfile, migrasi atau audit paket produksi. Font lokal beserta lisensi berada di fonts. Warna diatur sebagai token di awal style.css untuk tema terang dan gelap; ubah token, bukan nilai warna per komponen. Panorama beranda menggunakan siang.webp atau malam.webp sesuai tema. Penanda di akademi, jembatan, dan pasar membuka Nahwu dasar, Shorof dasar, dan Latihan. Ilustrasi lama kota.webp tetap tersedia. Tautan ke Materi, Tasrif, dan Latihan tersedia di navigasi utama. Aset lama city.svg tetap tersedia. Panduan SPA standar proyek diterapkan untuk navigasi hash dan pemulihan saat penyimpanan ditolak.
+Aplikasi HTML, CSS dan JavaScript statis tanpa paket runtime, build atau backend. Dipilih agar dapat dipakai lokal dan mudah dipindahkan. Tidak memerlukan lockfile, migrasi atau audit paket produksi. Font lokal beserta lisensi berada di fonts. Warna diatur sebagai token di awal style.css untuk tema terang dan gelap; ubah token, bukan nilai warna per komponen. Panorama beranda menggunakan siang.webp atau malam.webp sesuai tema. Lima penanda di peta menampilkan pratinjau Madrasah, Perpustakaan, Balai Latihan, Taman Ilmu, dan Koleksi. city.js mengelola tampilan kota dan soal tambahan. Ilustrasi lama kota.webp tetap tersedia. Tautan ke Materi, Tasrif, dan Latihan tersedia di navigasi utama. Aset lama city.svg tetap tersedia. Panduan SPA standar proyek diterapkan untuk navigasi hash dan pemulihan saat penyimpanan ditolak.
 
 Data di nahwu.js dan shorof.js dikelompokkan per tingkat. Tiap baris berisi judul, aturan, contoh, arti, analisis, soal, jawaban benar dan dua pengecoh yang dipisah tanda pipa. Urutan pilihan berubah di layar. Gunakan hanya data editorial tepercaya. Progres memakai indeks sehingga perubahan urutan materi perlu migrasi kunci. study.js mengelola materi dan tabel. app.js mengatur halaman, simpanan dan kuis. data.js menyimpan contoh interaktif dan pola.
 
 ## Verifikasi lokal
 
 ```sh
+node --check city.js
 node --check explore.js
 node --check app.js
 node --check study.js

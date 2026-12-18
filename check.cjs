@@ -67,4 +67,20 @@ for(let i=0;i<18;i++){
 const clips=require('./audio-list.cjs')
 assert.equal(read('audio/clips.js'),'const audioClips='+JSON.stringify(clips,null,2)+'\n')
 for(const id of Object.values(clips))assert(fs.statSync('audio/'+id+'.mp3').size>1000,id)
-console.log('Materi, tantangan, aset dan',Object.keys(clips).length,'klip audio valid.')
+
+const city=vm.runInNewContext(read('city.js')+'\n;({drillQuestions,points})',{
+  examples,roots,forms,intro,completed:new Set([0,1]),earned:new Set(['a','b','c'])
+})
+assert.equal(city.points(),40)
+for(const [mode,size] of Object.entries({harakat:3,arti:5,dengar:12,bangun:12,harian:3})){
+  const bank=city.drillQuestions(mode)
+  assert.equal(bank.length,size)
+  for(const [prompt,source,key,reason] of bank){
+    const options=Array.isArray(source)?source:examples[source].slice(1).map(([w])=>w)
+    assert(prompt && options[key] && reason)
+    assert.equal(new Set(options).size,options.length)
+    if(mode==='dengar')assert(clips[options[key]])
+  }
+}
+assert(fs.statSync('hudhud.svg').size>100)
+console.log('100 materi, latihan Kota Ilmu, aset dan',Object.keys(clips).length,'klip audio valid.')

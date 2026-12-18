@@ -9,6 +9,11 @@
 <script>try{const t=localStorage.getItem('lisan.theme');if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="icon.svg">
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="house" viewBox="0 0 24 24"><path d="M2 11L12 2L22 11V22H15V15H9V22H2Z"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M2 4H22M2 12H22M2 20H22M8 1V7M16 9V15M9 17V23"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1L15 8L23 9L17 15L19 23L12 19L5 23L7 15L1 9L9 8Z"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><path d="M12 17A8 8 0 1 1 12.01 17M12 12V23M6 23H18"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M18 2Q7 3 4 14L2 22L9 18Q21 16 22 2ZM3 21L16 8"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></symbol>
 <symbol id="mark" viewBox="0 0 24 24"><path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
@@ -23,10 +28,19 @@
 </svg>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header><div class="wrap">
-<a class="brand" href="#beranda"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><path class="leaf" d="M2 12Q14 15 20 25V36Q13 29 2 28ZM42 12Q30 15 24 25V36Q31 29 42 28Z"/><path class="spark" d="M22 1Q23 10 32 11Q24 12 22 21Q20 12 12 11Q21 10 22 1M1 31Q13 32 22 40Q31 32 43 31Q31 36 22 44Q13 36 1 31"/></svg>Lisan</a>
-<nav aria-label="Utama"><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#tasrif">Tasrif</a><a href="#latihan">Latihan</a></nav>
-<div class="tools"><button class="theme outline" aria-label="Tema gelap" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#moon"/></svg></button>
-<a class="outline" href="#tersimpan"><svg class="i" aria-hidden="true"><use href="#mark"/></svg>Tersimpan<span class="count-badge"></span></a></div>
+<div class="rail"><a class="brand" href="#beranda"><svg class="i" aria-hidden="true"><use href="#book"/></svg>Lisan</a>
+<nav aria-label="Utama">
+<a href="#beranda"><svg class="i" aria-hidden="true"><use href="#house"/></svg>Kota</a>
+<a href="#materi"><svg class="i" aria-hidden="true"><use href="#book"/></svg>Materi</a>
+<a href="#tasrif"><svg class="i" aria-hidden="true"><use href="#sliders"/></svg>Tasrif</a>
+<a href="#latihan"><svg class="i" aria-hidden="true"><use href="#star"/></svg>Latihan</a>
+<a href="#tersimpan"><svg class="i" aria-hidden="true"><use href="#mark"/></svg>Koleksi</a>
+<a href="#taman"><svg class="i" aria-hidden="true"><use href="#tree"/></svg>Taman Ilmu</a>
+<a href="#bedah"><svg class="i" aria-hidden="true"><use href="#pen"/></svg>Bedah kalimat</a>
+</nav>
+<a class="journey" href="#taman"><img src="hudhud.svg" width="84" alt=""><span></span><progress max="100" aria-label="Progres belajar"></progress></a></div>
+<span class="location"></span><div class="tools"><a class="points" href="#taman"><svg class="i" aria-hidden="true"><use href="#star"/></svg><span></span></a>
+<button class="theme" aria-label="Tema gelap" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#moon"/></svg></button></div>
 </div></header>
 <main id="main" tabindex="-1"></main>
 <footer><div class="wrap"><p>Lisan · Materi ringkas untuk latihan, belum ditashih pengajar. Kemajuan tersimpan di browser ini saja.</p><button class="ref" data-action="books"><svg class="i" aria-hidden="true"><use href="#library"/></svg> Rujukan kitab</button></div></footer>
@@ -39,5 +53,5 @@
 <a href="https://upload.wikimedia.org/wikisource/ar/6/6c/شرح_ابن_عقيل_على_الألفية.pdf">Syarah Ibnu ‘Aqil (PDF) ↗</a><p>Penjelasan Alfiyah untuk mendalami analisis nahwu, termasuk isytighal dan tanazu‘.</p>
 <a href="https://najafdesertlibrary.com/book/شذا-العرف-في-فن-الصرف/v/1">Syadza al-‘Arf fi Fann ash-Sharf ↗</a><p>Ahmad al-Hamalawi. Timbangan kata, jenis fi‘il, dan bentuk turunan.</p></dialog>
 <script src="data.js"></script><script src="nahwu.js"></script><script src="shorof.js"></script>
-<script src="study.js"></script><script src="audio/clips.js"></script><script src="explore.js"></script><script src="app.js"></script>
+<script src="study.js"></script><script src="audio/clips.js"></script><script src="explore.js"></script><script src="city.js"></script><script src="app.js"></script>
 </html>
