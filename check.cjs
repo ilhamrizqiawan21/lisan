@@ -84,3 +84,31 @@ for(const [mode,size] of Object.entries({harakat:3,arti:5,dengar:12,bangun:12,ha
 }
 assert(fs.statSync('hudhud.svg').size>100)
 console.log('100 materi, latihan Kota Ilmu, aset dan',Object.keys(clips).length,'klip audio valid.')
+
+
+const navigateSource=read('app.js')
+vm.runInNewContext(navigateSource.match(/let activeQuizRoute=.*\n/)[0]+
+  navigateSource.match(/function navigate\(\)\{[\s\S]*?\n\}/)[0]+
+  `
+  function choosePractice(){resets++;step=0;score=0;answer=-1;questions=[]}
+  location.hash='#latihan/1'
+  navigate()
+  assert.equal(resets,1)
+  step=3; score=2; answer=1
+  const originalQuestions=questions
+  location.hash='#materi/12'
+  navigate()
+  location.hash='#latihan/1'
+  navigate()
+  assert.equal(resets,1)
+  assert.equal(step,3)
+  assert.equal(score,2)
+  assert.equal(answer,1)
+  assert.equal(questions,originalQuestions)
+  location.hash='#latihan/dengar'
+  navigate()
+  assert.equal(resets,2)
+  assert.equal(step,0)
+  assert.equal(drill,'dengar')
+  `,{assert,location:{hash:''},drills:{dengar:[]},drill:'',resets:0,step:0,score:0,answer:-1,attempt:-1,
+    main:{focus(){}},window:{scrollTo(){}},startActivity(){},render(){},enter(){}})

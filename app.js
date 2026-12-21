@@ -73,6 +73,7 @@ const intro = [
  ['Apa bentuk perintah untuk membuka?', ['اِفْتَحْ','فَتَحَ','مَفْتُوحٌ'],0,'Iftah adalah perintah untuk satu laki-laki.']
 ]
 let drill=""
+let activeQuizRoute=""
 let step=0, answer=-1, score=0, questions=intro, group=0, results=[], picks=[]
 function choosePractice(id){
   group=id
@@ -180,8 +181,9 @@ function navigate(){
   }
   const [page,kind]=location.hash.slice(1).split('/')
   drill=page==='latihan' && Object.hasOwn(drills,kind)?kind:''
-  if(page==='latihan' && kind){
+  if(page==='latihan' && kind && activeQuizRoute!==kind){
     choosePractice(/^[0-3]$/.test(kind)?Number(kind):0)
+    activeQuizRoute=kind
   }
   startActivity(location.hash==='#bedah/susun'?2:0)
   render()
